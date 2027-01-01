@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before BiG Decisions</title>
+<meta name="description" content="Five questions to answer before a big decision.">
+<meta name="theme-color" content="#16245a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316245a'/%3E%3Cpath d='M4 32a12 12 0 0 1 24 0z' transform='translate(0 -6)' fill='%23ff8a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --sky: #16245a;
+    --text: #f5f2ec;
+    --text-quiet: #aebbe2;
+    --sun: #ff8a3c;
+    --on-sun: #1a1230;
+    --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+    --rise: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--sky);
+    color: var(--text);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem var(--gutter);
+    background: var(--sky);
+  }
+
+  h1 { font-size: 1.125rem; font-weight: 600; line-height: 1.2; }
+  h1 span { font-weight: 300; color: var(--text-quiet); }
+
+  button {
+    flex: none;
+    min-width: 10.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--on-sun);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s;
+  }
+  button:hover { background: #ffa365; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem var(--gutter) 3rem;
+  }
+
+  ol {
+    width: 100%;
+    max-width: 60vw;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: clamp(1.5rem, 3.6vh, 2.5rem);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    color: var(--text-quiet);
+    transition: color .3s;
+  }
+  li::before {
+    content: attr(data-n);
+    font-weight: 600;
+    color: var(--sun);
+  }
+  li p { text-wrap: pretty; }
+  li strong { font-weight: 600; color: var(--text); }
+  li.lit { color: var(--text); }
+
+  /* The sun sits half below the page edge, clear of the text, and comes up on copy. */
+  .sun {
+    position: fixed;
+    z-index: -1;
+    right: -6vw;
+    bottom: 0;
+    width: 38vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    transform: translateY(66%);
+    transition: transform 1.4s var(--rise);
+  }
+  .copied .sun { transform: translateY(34%); }
+
+  @media (max-width: 760px) {
+    body { overflow-x: clip; }
+    header { padding-block: .875rem; }
+    h1 span { display: block; }
+    main { align-items: start; padding-top: 1rem; }
+    ol { max-width: none; gap: 2rem; }
+    .sun {
+      position: relative;
+      right: auto;
+      width: 64vw;
+      margin: 0 auto -32vw;
+      transform: translateY(18%);
+    }
+    .copied .sun { transform: none; }
+    .ground { overflow: hidden; }
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Before BiG Decisions <span>answer these five</span></h1>
+    <button type="button" id="copy">Copy for Notion</button>
+    <span class="sr" role="status" id="status"></span>
+  </header>
+
+  <main>
+    <!-- The copy button reads the questions from here, so this list is the only place to edit them. -->
+    <ol>
+      <li data-n="1"><p>If <strong>nobody ever found out</strong> I accomplished this, would I still want it?</p></li>
+      <li data-n="2"><p>If I already felt <strong>completely secure in who I am</strong>, would I still pursue this?</p></li>
+      <li data-n="3"><p>Would I enjoy the <strong>ordinary Tuesday</strong> that comes with this life?</p></li>
+      <li data-n="4"><p>What am I <strong>willing to sacrifice</strong> for this, and what am&nbsp;I&nbsp;<strong>unwilling to sacrifice</strong>?</p></li>
+      <li data-n="5"><p>Will pursuing this bring me <strong>closer to God</strong> and the man I believe He wants me to become?</p></li>
+    </ol>
+  </main>
+
+  <div class="ground" aria-hidden="true"><div class="sun"></div></div>
+
+<script>
+  const button = document.getElementById('copy');
+  const status = document.getElementById('status');
+  const items = [...document.querySelectorAll('li')];
+  const questions = items.map((li, i) => `${i + 1}. ${li.textContent.trim().replace(/\s+/g, ' ')}`);
+
+  // Notion's own clipboard format: one toggle per question, each holding an empty line to write on.
+  // IDs are new on every copy so that two pastes never share a block.
+  function notionBlocks() {
+    const blocks = questions.map((question) => {
+      const id = crypto.randomUUID();
+      const lineId = crypto.randomUUID();
+      const base = { version: 1, parent_table: 'block', alive: true };
+      return {
+        blockId: id,
+        blockSubtree: {
+          __version__: 3,
+          block: {
+            [id]: { value: { ...base, id, type: 'toggle', properties: { title: [[question, [['b']]]] }, content: [lineId] } },
+            [lineId]: { value: { ...base, id: lineId, type: 'text', parent_id: id } },
+          },
+        },
+      };
+    });
+    return JSON.stringify({ blocks });
+  }
+
+  // For browsers that hide the custom type from other sites (Safari, Firefox).
+  const html = questions
+    .map((q) => `<details><summary><strong>${q}</strong></summary><p><br></p></details>`)
+    .join('');
+  const plain = questions.join('\n\n');
+
+  // Only a real copy event can write a custom clipboard type without it being renamed,
+  // which is why this uses execCommand and not navigator.clipboard.write.
+  function copyForNotion() {
+    let wrote = false;
+    const onCopy = (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      event.clipboardData.setData('text/_notion-blocks-v3-production', notionBlocks());
+      event.clipboardData.setData('text/html', html);
+      event.clipboardData.setData('text/plain', plain);
+      wrote = true;
+    };
+
+    // Safari fires no copy event unless something is selected.
+    const field = document.createElement('textarea');
+    field.value = plain;
+    field.readOnly = true;
+    field.className = 'sr';
+    document.body.append(field);
+    field.focus({ preventScroll: true });
+    field.select();
+
+    document.addEventListener('copy', onCopy, true);
+    const ran = document.execCommand('copy');
+    document.removeEventListener('copy', onCopy, true);
+
+    field.remove();
+    button.focus({ preventScroll: true });
+    return ran && wrote;
+  }
+
+  let timers = [];
+  button.addEventListener('click', () => {
+    const ok = copyForNotion();
+    timers.forEach(clearTimeout);
+    items.forEach((li) => li.classList.remove('lit'));
+
+    button.textContent = ok ? 'Paste in Notion' : 'Copy failed';
+    status.textContent = ok ? 'Questions copied. Paste them in Notion.' : 'Copy failed. Select the questions and copy them by hand.';
+    document.body.classList.toggle('copied', ok);
+
+    timers = ok ? items.map((li, i) => setTimeout(() => li.classList.add('lit'), 120 * i)) : [];
+    timers.push(setTimeout(() => {
+      button.textContent = 'Copy for Notion';
+      status.textContent = '';
+      document.body.classList.remove('copied');
+      items.forEach((li) => li.classList.remove('lit'));
+    }, 5000));
+  });
+</script>
+</body>
+</html>
